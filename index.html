@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Employee List</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: rgb(83, 239, 166);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            background: rgb(111, 227, 190);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: gray;
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid white;
+            border-radius: 6px;
+        }
+
+        button {
+            padding: 10px 15px;
+            font-size: 14px;
+            border: none;
+            background-color: blue;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background-color: blue;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        li {
+            background: whitesmoke;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            padding: 12px 15px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .emp-details {
+            flex-grow: 1;
+        }
+
+        .emp-actions button {
+            margin-left: 8px;
+            background-color: green;
+        }
+
+        .emp-actions button.delete-btn {
+            background-color: red;
+        }
+
+        .emp-actions button:hover {
+            opacity: 0.9;
+        }
+
+        
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Employee List</h2>
+
+        <div class="input-group">
+            <input type="text" id="name" placeholder="Name">
+            <input type="text" id="phone" placeholder="Phone">
+            <button onclick="addEmployee()">Add</button>
+        </div>
+
+        <ul id="employeeList"></ul>
+    </div>
+
+    <script>
+        let employees = [];
+
+        function renderList() {
+            const list = document.getElementById("employeeList");
+            list.innerHTML = "";
+
+            employees.forEach((emp, index) => {
+                const item = document.createElement("li");
+
+                item.innerHTML = `
+                    <div class="emp-details">
+                        <strong>${emp.name}</strong> - ${emp.phone}
+                    </div>
+                    <div class="emp-actions">
+                        <button onclick="editEmployee(${index})">Edit</button>
+                        <button class="delete-btn" onclick="deleteEmployee(${index})">Delete</button>
+                    </div>
+                `;
+
+                list.appendChild(item);
+            });
+        }
+
+        function addEmployee() {
+            const name = document.getElementById("name").value.trim();
+            const phone = document.getElementById("phone").value.trim();
+
+            if (name && phone) {
+                employees.push({ name, phone });
+                document.getElementById("name").value = "";
+                document.getElementById("phone").value = "";
+                renderList();
+            } else {
+                alert("Enter both name and phone");
+            }
+        }
+
+        function editEmployee(index) {
+            const emp = employees[index];
+            const newName = prompt("Edit Name:", emp.name);
+            const newPhone = prompt("Edit Phone:", emp.phone);
+
+            if (newName && newPhone) {
+                employees[index] = { name: newName, phone: newPhone };
+                renderList();
+            } else {
+                alert("Both fields are required");
+            }
+        }
+
+        function deleteEmployee(index) {
+            if (confirm("Delete this employee?")) {
+                employees.splice(index, 1);
+                renderList();
+            }
+        }
+    </script>
+
+</body>
+</html>
